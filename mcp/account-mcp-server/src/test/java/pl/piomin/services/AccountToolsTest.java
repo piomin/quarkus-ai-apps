@@ -1,7 +1,7 @@
 package pl.piomin.services;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import io.quarkiverse.mcp.server.test.McpAssured;
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.Test;
@@ -25,7 +25,7 @@ public class AccountToolsTest {
                             try {
                                 Accounts a = mapper.readValue(r.content().getFirst().asText().text(), Accounts.class);
                                 assertFalse(a.getAccounts().isEmpty());
-                            } catch (JsonProcessingException e) {
+                            } catch (JacksonException e) {
                                 throw new RuntimeException(e);
                             }
                         })
